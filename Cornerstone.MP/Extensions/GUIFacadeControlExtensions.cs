@@ -82,7 +82,7 @@ namespace Cornerstone.MP.Extensions {
 
                 // Check if the current selected item already is the item we want
                 // if so we don't have to do the routine check
-                if (item != null & self.SelectedListItem != null && self.SelectedListItem.TVTag is T) {
+                if (item != null & self.SelectedListItem != null && self.SelectedListItem.TVTag is T && self.GetID == 51) {
                     if (self.SelectedListItem.TVTag == item) {
                         selectedItem = self.SelectedListItem.TVTag;
                         selectedIndex = self.SelectedListItemIndex;
@@ -115,7 +115,7 @@ namespace Cornerstone.MP.Extensions {
                     }
 
                     // select the item in the facade
-                    if (self.SelectedListItemIndex != selectedIndex) {
+                    if (self.SelectedListItemIndex != selectedIndex || self.GetID != 51) {
                         logger.Debug("SyncToFacade<{0}>: Index={1}, Item={2}", typeof(T).Name, selectedIndex, selectedItem);
                         self.SelectIndex(selectedIndex);
                     }
