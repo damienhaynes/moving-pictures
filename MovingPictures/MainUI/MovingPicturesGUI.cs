@@ -151,7 +151,10 @@ namespace MediaPortal.Plugins.MovingPictures.MainUI {
                 FieldInfo method = typeof(GUIWindow).GetField("_loadParameter", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 if (method == null) return null;
 
-                return (string) method.GetValue(this);
+                string value = (string)method.GetValue(this);
+                if (!value.Contains(":")) return null;
+
+                return value;
             }
         } 
 
